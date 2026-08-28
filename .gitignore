@@ -33,8 +33,21 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# local sqlite database (prisma)
+/prisma/dev.db
+/prisma/dev.db-journal
+
+# uploaded attachment files (runtime, not source)
+/public/uploads/
+
 # vercel
 .vercel
+
+# AI-assistant tooling (not project code)
+.agents/
+.claude/
+.cursor/
+.devin/
 
 # typescript
 *.tsbuildinfo
