@@ -12,10 +12,18 @@ const PositionSchema = z.object({
   positionLabel: z.string().trim().min(2, "Position label is required").max(100, "Too long"),
 });
 
+const positionsSchema = z
+  .array(PositionSchema)
+  .min(1, "Add at least one approval position")
+  .refine(
+    (positions) => new Set(positions.map((position) => position.orderIndex)).size === positions.length,
+    "Each workflow position must have a unique order."
+  );
+
 const createTemplateSchema = z.object({
   name: z.string().trim().min(3, "Name must be at least 3 characters").max(100, "Name is too long"),
   description: z.string().trim().max(500, "Description is too long").optional(),
-  positions: z.array(PositionSchema).min(1, "Add at least one approval position"),
+  positions: positionsSchema,
 });
 
 export async function GET() {

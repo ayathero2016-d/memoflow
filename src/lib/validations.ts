@@ -21,6 +21,34 @@ const passwordSchema = z
   .regex(/\d/, "Password must contain a number")
   .regex(/[^A-Za-z0-9]/, "Password must contain a special character");
 
+export const signupSchema = z
+  .object({
+    organizationName: z
+      .string()
+      .trim()
+      .min(2, "Organization name must be at least 2 characters")
+      .max(100, "Organization name is too long"),
+    orgSlug: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .min(3, "Organization identifier must be at least 3 characters")
+      .max(50, "Organization identifier is too long")
+      .regex(/^[a-z0-9-]+$/, "Use lowercase letters, numbers, and hyphens only"),
+    name: z
+      .string()
+      .trim()
+      .min(2, "Your name must be at least 2 characters")
+      .max(100, "Your name is too long"),
+    email: z.string().trim().email("Enter a valid email"),
+    password: passwordSchema,
+    confirmPassword: z.string().min(1, "Confirm your password"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
+
 export const changePasswordSchema = z
   .object({
     currentPassword: z.string().min(1, "Current password is required"),

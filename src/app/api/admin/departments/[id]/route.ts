@@ -86,7 +86,7 @@ export async function PATCH(req: Request, { params }: Params) {
     } else {
       await writeAuditLog({
         organizationId: user.organizationId,
-        eventType: AUDIT.USER_UPDATED,
+        eventType: AUDIT.DEPARTMENT_UPDATED,
         actorUserId: user.id,
         targetEntity: "Department",
         targetEntityId: updated.id,

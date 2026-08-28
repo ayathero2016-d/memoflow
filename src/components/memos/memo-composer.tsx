@@ -10,7 +10,6 @@ import {
   Loader2,
   Paperclip,
   X,
-  Trash2,
   FileText,
   CheckCircle2,
   ArrowRight,

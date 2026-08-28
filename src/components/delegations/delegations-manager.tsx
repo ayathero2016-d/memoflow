@@ -50,7 +50,7 @@ export function DelegationsManager({
   const [endDate, setEndDate] = useState("");
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
-  const [items, setItems] = useState(made);
+  const items = made;
 
   const activeMade = useMemo(
     () => items.filter((d) => d.status === "ACTIVE" && new Date(d.endDate) >= new Date(now)),

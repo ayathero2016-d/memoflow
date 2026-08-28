@@ -39,7 +39,6 @@ export function generateTemporaryPassword(): string {
   const lower = "abcdefghijkmnpqrstuvwxyz";
   const digits = "23456789";
   const symbols = "!@#$%&*";
-  const all = upper + lower + digits + symbols;
   const pick = (set: string, n: number) =>
     Array.from({ length: n }, () => set[randomBytes(1)[0] % set.length]).join("");
   const suffix = `T${randomBytes(2).toString("hex")}`;

@@ -12,6 +12,7 @@ export const runtime = "nodejs";
  */
 export async function POST(req: Request) {
   try {
+    let devResetUrl: string | undefined;
     const body = await req.json();
     const parsed = forgotPasswordSchema.safeParse(body);
     if (!parsed.success) {
@@ -37,12 +38,12 @@ export async function POST(req: Request) {
 
         // Dev-only delivery. Swap this for a real email transport in prod.
         const resetUrl = `${process.env.NEXTAUTH_URL ?? "http://localhost:3000"}/reset-password?token=${raw}`;
-        // eslint-disable-next-line no-console
+        if (process.env.NODE_ENV !== "production") devResetUrl = resetUrl;
         console.log("\n[MemoFlow] PASSWORD RESET LINK:", resetUrl, "\n");
       }
     }
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, ...(devResetUrl ? { devResetUrl } : {}) });
   } catch {
     return NextResponse.json({ ok: true });
   }

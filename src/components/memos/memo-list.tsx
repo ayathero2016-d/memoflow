@@ -57,14 +57,12 @@ const TABS = [
 export function MemoList({
   initial,
   entities,
-  currentUserId,
 }: {
   initial: { memos: ListMemo[]; total: number; page: number; pageSize: number };
   entities: {
     departments: { id: string; name: string }[];
     categories: { id: string; name: string }[];
   };
-  currentUserId: string;
 }) {
   const router = useRouter();
   const pathname = usePathname();

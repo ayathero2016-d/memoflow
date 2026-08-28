@@ -21,6 +21,10 @@ const updateTemplateSchema = z.object({
       })
     )
     .min(1, "Add at least one approval position")
+    .refine(
+      (positions) => new Set(positions.map((position) => position.orderIndex)).size === positions.length,
+      "Each workflow position must have a unique order."
+    )
     .optional(),
 });
 

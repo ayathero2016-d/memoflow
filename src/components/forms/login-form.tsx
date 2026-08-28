@@ -4,7 +4,6 @@ import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { toast } from "sonner";
-import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,7 +16,11 @@ function LoginFormInner() {
   const callbackUrl = searchParams.get("callbackUrl") || "/dashboard";
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [form, setForm] = useState({ orgSlug: "", email: "", password: "" });
+  const [form, setForm] = useState({
+    orgSlug: searchParams.get("org") || "",
+    email: "",
+    password: "",
+  });
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -131,6 +134,12 @@ function LoginFormInner() {
         Demo org <code className="rounded bg-muted px-1">acme</code> ·{" "}
         <code className="rounded bg-muted px-1">admin@acme.com</code> ·{" "}
         <code className="rounded bg-muted px-1">Admin@123</code>
+      </p>
+      <p className="text-center text-sm text-muted-foreground">
+        New here?{" "}
+        <a href="/signup" className="font-medium text-primary hover:underline">
+          Create an organization
+        </a>
       </p>
     </div>
   );

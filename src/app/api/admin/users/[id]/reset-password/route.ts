@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireOrgAdmin } from "@/lib/access";
 import { generateTemporaryPassword, hashPassword } from "@/lib/password";
-import { writeAuditLog, AUDIT } from "@/lib/audit";
+import { writeAuditLog } from "@/lib/audit";
 import { apiError } from "@/lib/api";
 
 export const runtime = "nodejs";

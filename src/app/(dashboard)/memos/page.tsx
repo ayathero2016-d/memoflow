@@ -149,7 +149,6 @@ export default async function MemosPage({
           pageSize,
         }}
         entities={{ departments, categories }}
-        currentUserId={user.id}
       />
     </div>
   );

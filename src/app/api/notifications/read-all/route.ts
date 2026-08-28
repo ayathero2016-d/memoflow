@@ -5,7 +5,7 @@ import { apiError } from "@/lib/api";
 
 export const runtime = "nodejs";
 
-export async function POST(_req: Request) {
+export async function POST() {
   try {
     const user = await requireUser();
     const result = await prisma.notification.updateMany({

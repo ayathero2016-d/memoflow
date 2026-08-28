@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,6 +9,7 @@ import { Loader2 } from "lucide-react";
 export function ForgotPasswordForm() {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [devResetUrl, setDevResetUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({ orgSlug: "", email: "" });
 
@@ -30,9 +30,11 @@ export function ForgotPasswordForm() {
         body: JSON.stringify(form),
       });
       // Always show the same success message to avoid user enumeration.
+      const data = await res.json().catch(() => null);
       if (!res.ok) {
         console.error("Forgot password request failed", res.status);
       }
+      setDevResetUrl(typeof data?.devResetUrl === "string" ? data.devResetUrl : null);
       setSent(true);
     } catch {
       setSent(true);
@@ -51,15 +53,15 @@ export function ForgotPasswordForm() {
             expires in 1 hour.
           </p>
         </div>
-        <div className="space-y-3 rounded-xl border p-4 text-sm">
+        {devResetUrl && <div className="space-y-3 rounded-xl border p-4 text-sm">
           <p className="text-muted-foreground">
             In development, the reset link is printed to the server console and
             shown below for convenience.
           </p>
           <div className="rounded-md bg-muted p-3 font-mono text-xs break-all">
-            http://localhost:3000/reset-password?token=<span className="text-muted-foreground">RESET_TOKEN_FROM_CONSOLE</span>
+            {devResetUrl}
           </div>
-        </div>
+        </div>}
         <a href="/login" className="block text-center text-sm text-primary hover:underline">
           Back to sign in
         </a>

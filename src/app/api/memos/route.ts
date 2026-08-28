@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { randomUUID } from "crypto";
 import { Prisma, MemoStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/access";
@@ -171,6 +172,29 @@ export async function POST(req: Request) {
 
     const { id, subject, body: memoBody, departmentId, categoryId, priority } = parsed.data;
 
+    // IDs supplied by the browser are untrusted. Verify related records belong
+    // to this organization before storing them on either a draft or submission.
+    const [department, category] = await Promise.all([
+      departmentId
+        ? prisma.department.findFirst({
+            where: { id: departmentId, organizationId: user.organizationId },
+            select: { id: true },
+          })
+        : null,
+      categoryId
+        ? prisma.memoCategory.findFirst({
+            where: { id: categoryId, organizationId: user.organizationId },
+            select: { id: true },
+          })
+        : null,
+    ]);
+    if (departmentId && !department) {
+      return NextResponse.json({ error: "The selected department is not valid." }, { status: 400 });
+    }
+    if (categoryId && !category) {
+      return NextResponse.json({ error: "The selected category is not valid." }, { status: 400 });
+    }
+
     if (id) {
       const existing = await prisma.memo.findFirst({
         where: { id, organizationId: user.organizationId },
@@ -218,7 +242,9 @@ export async function POST(req: Request) {
     let memo = await prisma.memo.create({
       data: {
         organizationId: user.organizationId,
-        referenceNumber: "temp",
+        // A temporary reference must be unique too, otherwise two concurrent
+        // draft requests for the same organization can hit the unique index.
+        referenceNumber: `TEMP-${randomUUID()}`,
         subject,
         body: memoBody,
         authorId: user.id,

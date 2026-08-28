@@ -9,13 +9,10 @@ import {
   CheckCircle2,
   Search,
   Bell,
-  Users,
-  Building2,
   Settings,
   LogOut,
   HeartHandshake,
   Shield,
-  FolderKanban,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";

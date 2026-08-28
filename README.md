@@ -10,8 +10,9 @@ tenant.
 
 ## Features
 
-- **Auth & accounts** — org-slug + email/password sign in, admin/regular roles,
-  password reset with hashed single-use tokens, per-org user management.
+- **Auth & accounts** — self-service organization registration, org-slug +
+  email/password sign in, admin/regular roles, password reset with hashed
+  single-use tokens, per-org user management.
 - **Memo lifecycle** — draft → submit → approval chain (dept head → finance →
   director → CEO) → approved / rejected / changes-requested / cancelled.
 - **Approval workflow engine** — ordered positions resolved to users by

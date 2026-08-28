@@ -16,6 +16,7 @@ import {
   History,
   PencilLine,
   RotateCcw,
+  Download,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -234,6 +235,11 @@ export function MemoDetail({
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Button variant="outline" size="sm" asChild>
+            <a href={`/api/memos/${memo.id}/export`}>
+              <Download className="size-4" /> Export PDF
+            </a>
+          </Button>
           {canEdit && (
             <Button variant="outline" size="sm" asChild>
               <Link href={`/memos/${memo.id}/edit`}>

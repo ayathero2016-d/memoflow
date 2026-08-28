@@ -14,7 +14,6 @@ import { redirect } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { STATUS_META, PRIORITY_META } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";

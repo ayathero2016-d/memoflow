@@ -9,6 +9,7 @@ import type { NextRequest } from "next/server";
 // self-protect.
 const PUBLIC_PATHS = [
   "/login",
+  "/signup",
   "/forgot-password",
   "/reset-password",
 ];
